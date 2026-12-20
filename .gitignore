@@ -1,0 +1,30 @@
+﻿# Secrets
+.env
+*.key
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Models and big files
+*.pt
+*.bin
+*.safetensors
+*.gguf
+adapters/
+checkpoints/
+outputs/
+chroma_db/
+faiss_index/
+
+# Duplicates and personal files
+*.zip
+Coding files and output/
+RA*_REPORT.pdf
+
+# OS and IDE
+Thumbs.db
+.vscode/
