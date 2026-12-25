@@ -54,18 +54,15 @@ User question
 
 ## Results
 
-| Stage | Metric | Score |
-|---|---|---|
-| Base model | TODO | TODO |
-| After LoRA fine-tuning | TODO | TODO |
-| After RAG | TODO | TODO |
-| After GRPO | TODO | TODO |
-
-*(Fill in from your Phase 2 to 4 outputs.)*
+Results
+Base vs QLoRA (validation questions)
+Model	ROUGE-L	BERTScore-F1	Section hit rate	Avg words
+Base Qwen2.5-1.5B	0.1324	0.8451	0.6735	121.2
+LawBot (QLoRA)	0.3132	0.8895	0.3469	20.6
 
 ## Demo
 
-![LawBot demo](assets/demo.png)
+[LawBot demo]((https://lawbot-indian-legal-app-kanna-nbqvmpygikcmkb5rm5qcgm.streamlit.app/))
 
 ## How to Run
 
