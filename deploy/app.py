@@ -73,13 +73,16 @@ for message in history:
 examples = ["What is the right to life and personal liberty?", "Define anticipatory bail",
             "Cheque bounce memo received on 2026-12-01. What is the deadline?"]
 picked = None
+slot = st.empty()
 if not history:
-    for example in examples:
-        if st.button(example):
-            picked = example
+    with slot.container():
+        for example in examples:
+            if st.button(example):
+                picked = example
 
 question = st.chat_input("Ask a legal question") or picked
 if question:
+    slot.empty()
     st.chat_message("user").markdown(question)
     with st.chat_message("assistant"):
         with st.spinner("Searching…"):
