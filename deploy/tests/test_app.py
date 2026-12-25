@@ -26,3 +26,20 @@ def test_app_answers_glossary_question():
     app.chat_input[0].set_value("Define anticipatory bail").run()
     assert not app.exception
     assert "Anticipatory Bail" in app.chat_message[-1].markdown[0].value
+
+
+def test_visitor_and_daily_limits():
+    from limits import PER_MINUTE, DailyQuota, allow_visitor
+    stamps = []
+    assert all(allow_visitor(stamps, now=100) for _ in range(PER_MINUTE))
+    assert not allow_visitor(stamps, now=110)
+    assert allow_visitor(stamps, now=161)
+    quota = DailyQuota(limit=1)
+    assert quota.take() and not quota.take()
+
+
+def test_example_card_works_and_hides():
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    app.button[1].click().run()
+    assert not app.exception
+    assert not [b for b in app.button if "Decode" in b.label]
