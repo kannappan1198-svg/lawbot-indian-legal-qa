@@ -54,11 +54,13 @@ User question
 
 ## Results
 
-Results
-Base vs QLoRA (validation questions)
-Model	ROUGE-L	BERTScore-F1	Section hit rate	Avg words
-Base Qwen2.5-1.5B	0.1324	0.8451	0.6735	121.2
-LawBot (QLoRA)	0.3132	0.8895	0.3469	20.6
+### Base vs QLoRA (validation questions)
+
+| Model | ROUGE-L | BERTScore-F1 | Section hit rate | Avg words |
+|---|---|---|---|---|
+| Base Qwen2.5-1.5B | 0.1324 | 0.8451 | **0.6735** | 121.2 |
+| LawBot (QLoRA) | **0.3132** | **0.8895** | 0.3469 | 20.6 |
+
 
 ## Demo
 
